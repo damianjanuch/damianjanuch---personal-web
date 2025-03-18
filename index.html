@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Damián Januch - Young Developer specializing in Python, Web Development, and Automation.">
+    <meta name="keywords" content="developer, python, web, automation, Damián Januch">
+    <meta name="author" content="Damián Januch">
+    <title>Damián Januch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="Images/logo_bg.ico" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #6EE7B7;  
+            --secondary: #9333EA; 
+            --background: #0F172A; 
+            --text-color: #F8FAFC; 
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 10%, var(--background) 0%, #020617 100%);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin-top: 80px; 
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        .link {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .link:hover {
+            color: var(--secondary);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+            will-change: transform, box-shadow; /* Helps browser optimize performance */
+            padding: 1.5rem; 
+            margin-bottom: 2rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(46, 229, 157, 0.2);
+        }
+
+        .age-badge {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .perspective {
+            perspective: 1000px; /* Controls the depth of the 3D effect */
+        }
+        
+        .flip-card {
+            perspective: 1000px; /* Controls the depth of the 3D effect */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transition for both hover and click */
+        }
+
+        /* Desktop hover flip effect */
+        @media (min-width: 769px) {
+            .flip-card:hover .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        /* Mobile flip effect for click */
+        .flip-card .flip-card-inner {
+            transform: rotateY(0deg);
+        }
+
+        .flip-card .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; 
+        }
+
+        /* Mobile touch support */
+        @media (max-width: 768px) {
+            .flip-card.active .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+
+        .accordion {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            margin-bottom: 10px;
+        }
+
+        .accordion-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .group-hover\:opacity-100:hover .opacity-0 {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 10px; 
+                padding-right: 10px;
+            }
+            
+            h1 {
+                font-size: 2.25rem !important;
+            }
+
+            .project-card {
+                padding: 1rem;
+            }
+
+            .age-badge {
+                font-size: 0.8rem;
+            }
+
+            .text-lg {
+                font-size: 0.9rem; 
+            }
+
+            .text-xl {
+                font-size: 1.1rem; 
+            }
+
+            .flip-card {
+                height: auto;
+                margin-bottom: 40px; 
+            }
+
+            .flip-card-inner {
+                height: auto; 
+            }
+
+            .flip-card-front, .flip-card-back {
+                padding: 10px; 
+            }
+
+            h3 {
+                font-size: 1.1rem; 
+            }
+
+            .grid {
+                grid-template-columns: 1fr;  /* 1 column for smaller screens */
+            }
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding-top: 80px;
+                padding-bottom: 40px !important; 
+            }
+            
+            h1 {
+                font-size: 3rem !important;
+            }
+        }
+
+        .transition-element {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            will-change: transform; /* Optimizes for animations involving transforms */
+        }
+
+        .front {
+            z-index: 10; 
+        }
+
+        .back {
+            z-index: 5; 
+        }
+
+        /* Gradient rotation animation */
+        @keyframes gradient-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .animate-gradient-rotate {
+            animation: gradient-rotate 8s linear infinite;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .age-badge {
+            background: linear-gradient(45deg, 
+                rgba(110, 231, 183, 0.1) 0%, 
+                rgba(147, 51, 234, 0.1) 100%);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+        }
+
+        @layer utilities {
+            .font-mono {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            }
+            
+            .aspect-square {
+                aspect-ratio: 1/1;
+            }
+        }
+
+        @keyframes professional-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: professional-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        #introduction .relative.z-20 {
+            padding: 2px 4px; 
+        }
+
+        .grayscale {
+            filter: grayscale(100%);
+        }
+
+        .grayscale-0 {
+            filter: grayscale(0%);
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); opacity: 1 }
+            50% { transform: translateY(10px); opacity: 0.5 }
+            100% { transform: translateY(0); opacity: 1 }
+        }
+
+        .animate-scroll {
+            animation: scroll 2s infinite;
+        }
+
+        .cta-button-primary {
+            padding: 1rem 2rem; 
+            background-color: var(--primary);
+            color: black;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .cta-button-secondary {
+            padding: 1rem 2rem; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .cta-arrow {
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding-top: 80px;
+                min-height: auto;
+            }
+            
+            .grid {
+                gap: 40px;
+            }
+        }
+
+        section {
+            margin-bottom: 4rem; 
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes scroll-pulse {
+            0% { transform: translateY(0); opacity: 1 }
+            50% { transform: translateY(8px); opacity: 0.4 }
+            100% { transform: translateY(0); opacity: 1 }
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        .animate-scroll {
+            animation: scroll-pulse 2s infinite;
+        }
+
+        @media (min-width: 769px) {
+            .flip-card {
+                width: 250px; 
+                height: 250px; 
+            }
+        }
+
+        .container.mx-auto {
+            padding-top: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            header {
+                padding-top: 8rem; /* 128px */
+                padding-bottom: 6rem; /* 96px */
+            }
+            
+            .content-column {
+                margin-top: 4rem; /* 64px */
+            }
+        }
+
+        header {
+            position: relative;
+            padding-top: 10rem; 
+            padding-bottom: 6rem; 
+            overflow: visible;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px); /* Ensure background is semi-transparent */
+            background: rgba(255, 255, 255, 0.1); /* Ensure background is semi-transparent */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+        }
+
+        nav a {
+            margin-right: 20px; 
+        }
+
+        nav:hover {
+            box-shadow: 0 8px 40px rgba(110, 231, 183, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mobile-menu-button {
+            display: none; 
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: flex-end;
+                width: 100%;
+            }
+
+            /* Show navigation links when mobile menu button is clicked */
+            .nav-links.active {
+                display: flex; 
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            color: #D1D5DB; 
+            padding: 0.5rem 1rem; 
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #6EE7B7; /* Equivalent to hover:text-[var(--primary)] */
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px; 
+            background-color: #6EE7B7; 
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-arrow {
+            transition: transform 0.3s;
+        }
+
+        .nav-link:hover .nav-arrow {
+            transform: translateX(3px);
+        }
+
+        nav {
+            box-shadow: 0 4px 30px rgba(110, 231, 183, 0.05);
+        }
+
+        nav:hover {
+            box-shadow: 0 8px 40px rgba(110, 231, 183, 0.1);
+        }
+
+        @media (min-width: 1024px) {
+            .content-column {
+                padding-right: 2rem; /* Prevent text from hugging the center */
+                max-width: 36rem; 
+            }
+            
+            header .grid {
+                justify-content: flex-start; 
+            }
+
+            .lg\:flex {
+                display: flex;
+                align-items: center;
+                gap: 2rem; 
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: var(--background);
+                padding: 1rem;
+                width: 100%;
+                max-width: 300px;
+                display: none !important; 
+                flex-direction: column;
+                gap: 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex !important; /* Force show menu */
+                animation: slideIn 0.3s ease-out;
+            }
+
+            @keyframes slideIn {
+                from { transform: translateX(100%); }
+                to { transform: translateX(0); }
+            }
+
+            .mobile-menu-button {
+                z-index: 100; 
+                background: rgba(255, 255, 255, 0.1);
+                padding: 8px;
+                border-radius: 8px;
+            }
+        }
+
+        .section-padding {
+            padding-top: 80px; 
+        }
+
+        #introduction .relative.z-20 > div {  /* Target the button container */
+            padding-right: 8px !important; 
+        }
+
+        #introduction a[onclick] {            /* Target the "Introducing" link */
+            padding: 0 4px;
+            margin-right: -4px;               /* Compensate for last-item spacing */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-12 max-w-4xl">
+        <!-- New Hero Section -->
+        <header class="relative overflow-visible pt-20 pb-24 md:pt-32 md:pb-32">
+            <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/5 border-b border-white/10 shadow-2xl" data-aos="fade-down">
+                <div class="container mx-auto px-2 sm:px-4 lg:px-6">
+                    <div class="flex items-center justify-between h-16">
+                        <!-- Logo/Name -->
+                        <a href="#home" class="flex items-center space-x-2 group">
+                            <span class="text-xl font-bold gradient-text">DJ</span>
+                            <span class="hidden md:inline-block h-6 w-[2px] bg-[var(--primary)]"></span>
+                            <span class="hidden md:inline-block text-gray-300 group-hover:text-[var(--primary)] transition-colors">
+                                Portfolio
+                            </span>
+                        </a>
+
+                        <!-- Mobile Menu Button -->
+                        <button class="mobile-menu-button lg:hidden">
+                            <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                            </svg>
+                        </button>
+
+                        <!-- Navigation Links -->
+                        <div id="introduction" class="nav-links hidden lg:flex items-center space-x-4 ml-4">
+                            <div class="relative flex-shrink-0 group">
+                                <div class="absolute inset-0 bg-gradient-to-r from-[var(--primary)]/20 to-[var(--secondary)]/20 rounded-full blur-[2px] opacity-70 transition-all duration-300 group-hover:opacity-100"></div>
+                                <div class="relative z-20 flex items-center justify-center px-2 py-1 text-sm font-semibold gradient-text bg-white/5 rounded-full border border-[var(--primary)]/20 backdrop-blur-sm transition-all duration-300 hover:border-[var(--primary)]/40 w-fit">
+                                    <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" class="flex items-center justify-center w-full">Introducing</a>
+                                </div>
+                            </div>
+                            
+                            <a href="#projects" class="nav-link">Projects</a>
+                            <a href="#skills" class="nav-link">Skills</a>
+                            <a href="#fun-facts" class="nav-link">Fun Facts</a>
+                            <a href="#contact" class="nav-link flex items-center gap-2">
+                                Contact
+                                <svg class="w-4 h-4 nav-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 md:gap-12 items-start justify-items-start">
+                    <!-- Content Column -->
+                    <div id="home" class="order-2 lg:order-1 text-left mt-8 lg:mt-12" data-aos="fade-right">
+                        <div class="mb-6 md:mb-8 lg:pl-8">
+                            <span class="inline-block text-sm font-semibold text-[var(--primary)] bg-white/5 px-4 py-2 rounded-full mb-4">
+                                Python & Web Developer
+                            </span>
+                            <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">
+                                Damián Januch
+                            </h1>
+                            <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-2xl mx-auto lg:mx-0">
+                                17-year-old developer from Humenné (Slovakia), crafting
+                                <span class="text-[var(--primary)] font-medium"> open-source solutions</span> 
+                                at the crossroads of<span class="text-[var(--secondary)] font-medium"> IoT, AI, and modern web.</span>
+                            </p>
+                            
+                            <!-- CTA Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                                <a href="#projects" class="cta-button-primary px-6 py-3">
+                                    View Projects
+                                    <span class="cta-arrow">→</span>
+                                </a>
+                                <a href="https://github.com/rpimaster" target="_blank" class="cta-button-secondary px-6 py-3">
+                                    Explore GitHub
+                                    <span class="cta-arrow">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portrait Column -->
+                    <div class="order-1 lg:order-2 relative group mt-[-20px] lg:mt-[-30px]" data-aos="fade-left">
+                        <div class="relative z-10 w-full max-w-[360px] mx-auto">
+                            <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-3xl transform rotate-6 blur-[60px] opacity-20"></div>
+                            <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[var(--background)] to-black/50">
+                                <img src="Images/portrait_with_arms.jpg" 
+                                     alt="Damián Januch" 
+                                     class="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                                     loading="eager">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouncing Scroll Indicator -->
+            <div class="absolute bottom-[-20px] left-1/2 -translate-x-1/2 hidden lg:block" style="z-index: 30;">
+                <div class="animate-bounce">
+                    <div class="w-8 h-14 rounded-3xl border-2 border-[var(--primary)] flex items-center justify-center">
+                        <div class="w-2 h-2 bg-[var(--primary)] rounded-full animate-scroll"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Featured Project: DexMate -->
+        <section id="DexMate" class="mb-16 pt-10" data-aos="zoom-in" style="overflow: visible;">  <!-- Added overflow: visible -->
+            <div class="project-card rounded-2xl p-8" style="z-index: 10;">  <!-- Added z-index -->
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 bg-[var(--primary)] rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">🐍</span>
+                    </div>
+                    <h2 class="text-3xl font-bold">DexMate Ecosystem</h2>
+                </div>
+                <p class="text-gray-400 mb-8 md:mb-10">
+                    A Python-based widget tool for diabetes patients using Dexcom CGM featuring:
+                </p>
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[var(--primary)]">▹</span>
+                            <span class="leading-relaxed">
+                                Real-time blood glucose numbers with trend
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mt-4">
+                            <span class="text-[var(--primary)]">▹</span>
+                            <span class="leading-relaxed">
+                                Delta calculations
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-[var(--primary)]">▹</span>
+                            <span class="leading-relaxed">
+                                User-friendly interface
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 mt-4">
+                            <span class="text-[var(--primary)]">▹</span>
+                            <span class="leading-relaxed">
+                                Whole bunch of settings including notifications<br>
+                                if outside of set range
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons with increased spacing -->
+                <div class="mt-10 flex gap-6">
+                    <a href="https://www.dex-mate.com" 
+                       class="px-6 py-3 bg-[var(--primary)] text-black rounded-lg hover:opacity-90 transition flex items-center gap-2" 
+                       target="_blank">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                        </svg>
+                        View Website
+                    </a>
+                    <a href="https://github.com/rpimaster/DexMate" 
+                       class="px-6 py-3 border border-[var(--primary)] text-[var(--primary)] rounded-lg hover:bg-[var(--primary)]/10 transition flex items-center gap-2" 
+                       target="_blank">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        View Source
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passion Projects Grid -->
+        <section id="projects" class="section-padding mb-20">
+            <h2 class="text-3xl font-bold mb-12 gradient-text text-center">Creative Ventures</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Grave Game -->
+                <div class="project-card rounded-xl p-6" data-aos="flip-left">
+                    <h3 class="text-xl font-bold mb-3">Grave Game</h3>
+                    <p class="text-gray-400 mb-4">A website for a new Slovak game, built following this <a class="link" href="https://www.youtube.com/watch?v=m6tE_bgi3qo">YouTube tutorial</a></p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">HTML</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Game Theme</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">UI Design</span>
+                    </div>
+                    <a href="https://github.com/rpimaster/grave_game" class="text-[var(--primary)] hover:underline" target="_blank">
+                        Explore Code →
+                    </a>
+                </div>
+
+                <!-- Wordle Clone -->
+                <div class="project-card rounded-xl p-6" data-aos="flip-right">
+                    <h3 class="text-xl font-bold mb-3">Wordle Clone</h3>
+                    <p class="text-gray-400 mb-4">Modern Slovak recreation of wordle game, featuring:</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">DOM Manipulation</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Game State</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">Responsive Design</span>
+                    </div>
+                    <a href="https://slovka2.netlify.app/" class="text-[var(--primary)] hover:underline" target="_blank">
+                        Play Now →
+                    </a>
+                </div>
+
+                <!-- DexMate website -->
+                <div class="project-card rounded-xl p-6" data-aos="flip-right">
+                    <h3 class="text-xl font-bold mb-3">DexMate - website</h3>
+                    <p class="text-gray-400 mb-4">An amazing website for my DexMate project (see above)</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">HTML</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">CSS</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-full text-sm">JS</span>
+                    </div>
+                    <a href="https://github.com/rpimaster/DexMate_website.git" class="text-[var(--primary)] hover:underline mr-4" target="_blank">
+                        Explore Code →       
+                    </a>
+                    <a href="https://dex-mate.com/" class="text-[var(--primary)] hover:underline" target="_blank">
+                        Explore Website →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section-padding glass p-8 rounded-2xl mb-16 mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-8 gradient-text text-center">Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-center justify-items-center">
+                <div class="skill-item flex flex-col items-center justify-center">
+                    <div class="text-4xl mb-2">🌐</div>
+                    <div class="font-bold">Web Foundation</div>
+                    <div class="text-sm text-gray-400">HTML5/CSS3</div>
+                </div>
+                <div class="skill-item flex flex-col items-center justify-center">
+                    <div class="text-4xl mb-2">🤖</div>
+                    <div class="font-bold">Automation</div>
+                    <div class="text-sm text-gray-400">Python</div>
+                </div>
+                <div class="skill-item flex flex-col items-center justify-center">
+                    <div class="text-4xl mb-2">🔧</div>
+                    <div class="font-bold">Tools</div>
+                    <div class="text-sm text-gray-400">Git & GitHub</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fun Facts About Me Section -->
+        <section id="fun-facts" class="section-padding my-20 text-center">
+            <h2 class="text-3xl font-bold mb-8 gradient-text">Fun Facts About Me</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Fun Fact 1 -->
+                <div class="flip-card relative group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front project-card p-6 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 ease-in-out">
+                            <h3 class="text-xl font-bold text-center">Favorite Language</h3>
+                        </div>
+                        <div class="flip-card-back project-card p-6 rounded-xl flex items-center justify-center bg-[var(--secondary)] text-white shadow-lg transition-transform duration-300 ease-in-out">
+                            <p class="text-lg">Python</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Fact 2 -->
+                <div class="flip-card relative group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front project-card p-6 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 ease-in-out">
+                            <h3 class="text-xl font-bold text-center">Biggest Challenge</h3>
+                        </div>
+                        <div class="flip-card-back project-card p-6 rounded-xl flex items-center justify-center bg-[var(--secondary)] text-white shadow-lg transition-transform duration-300 ease-in-out">
+                            <p class="text-lg">Building DexMate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Fact 3 -->
+                <div class="flip-card relative group">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front project-card p-6 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 ease-in-out">
+                            <h3 class="text-xl font-bold text-center">Fun Fact</h3>
+                        </div>
+                        <div class="flip-card-back project-card p-6 rounded-xl flex items-center justify-center bg-[var(--secondary)] text-white shadow-lg transition-transform duration-300 ease-in-out">
+                            <p class="text-lg">I Love Learning & Teaching</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <!-- Get in Touch Section -->
+        <section id="contact" class="text-center mb-20" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-6 gradient-text">Let's Connect</h2>
+            <p class="text-gray-400 mb-6">Feel free to reach out for collaborations, freelance projects, or just a friendly chat.</p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-6">
+                <a href="mailto:damian.januch08@gmail.com" class="px-6 py-3 bg-[var(--primary)] text-black rounded-lg hover:opacity-90 transition">
+                    📩 Email Me
+                </a>
+                <a href="https://wa.me/421948552566" target="_blank" 
+                    class="flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-lg font-bold">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="24" height="24">
+                    Chat on WhatsApp
+                </a>
+                <a href="https://discord.com/users/923199425642389584" target="_blank" 
+                    class="flex items-center gap-2 bg-[#5865F2] text-white px-4 py-2 rounded-lg font-bold">
+                    Join on Discord
+                </a>
+            </div>
+
+            <div class="flex justify-center gap-6 text-gray-400 text-xl">
+                <a href="https://github.com/rpimaster" target="_blank" class="hover:text-[var(--primary)] transition">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://instagram.com/damianjanuch" target="_blank" class="hover:text-[var(--primary)] transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/damianjanuch" target="_blank" class="hover:text-[var(--primary)] transition">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.snapchat.com/add/damianjanuch" target="_blank" class="hover:text-[var(--primary)] transition">
+                    <i class="fab fa-snapchat"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800,
+            easing: 'ease-out-quad'
+        });
+
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const isOpen = content.style.display === "block";
+
+            // Close all accordion items
+            const allContents = document.querySelectorAll('.accordion-content');
+            allContents.forEach(item => item.style.display = "none");
+
+            // Toggle the clicked item
+            content.style.display = isOpen ? "none" : "block";
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const flipCards = document.querySelectorAll('.flip-card');
+
+            flipCards.forEach(card => {
+                const innerCard = card.querySelector('.flip-card-inner');
+
+                function isMobile() {
+                    return window.innerWidth <= 768;
+                }
+
+                // Handle hover for desktop only
+                card.addEventListener('mouseenter', () => {
+                    if (!isMobile()) {
+                        innerCard.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                        innerCard.style.transform = 'rotateY(180deg)';
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    if (!isMobile()) {
+                        innerCard.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                        innerCard.style.transform = 'rotateY(0deg)';
+                    }
+                });
+
+                // Handle click for mobile only
+                card.addEventListener('click', () => {
+                    if (isMobile()) {
+                        // Toggle the flipped class on mobile
+                        if (innerCard.style.transform === 'rotateY(180deg)') {
+                            innerCard.style.transform = 'rotateY(0deg)';
+                        } else {
+                            innerCard.style.transform = 'rotateY(180deg)';
+                        }
+                    }
+                });
+            });
+        });
+
+        let isClicked = false;
+        let debounceTimeout;
+
+        const button = document.querySelector('button');
+
+        button.addEventListener('click', function(event) {
+            if (!isClicked) {
+                isClicked = true;
+                // Proceed with the action, then reset after a timeout
+                setTimeout(() => isClicked = false, 300);
+            }
+            
+            clearTimeout(debounceTimeout);
+            debounceTimeout = setTimeout(() => {
+                // Handle the transition or state change here
+            }, 200);
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('.mobile-menu-button');
+            const navLinks = document.querySelector('.nav-links');
+            const body = document.body;
+
+            if (mobileMenuButton && navLinks) {
+                mobileMenuButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    console.log('Mobile menu button clicked'); // Debugging line
+                    navLinks.classList.toggle('active');
+                    mobileMenuButton.classList.toggle('is-active');
+                });
+
+                // Close menu when clicking outside
+                body.addEventListener('click', function(e) {
+                    if (!navLinks.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                        navLinks.classList.remove('active');
+                        mobileMenuButton.classList.remove('is-active');
+                    }
+                });
+
+                // Close menu when a link is clicked
+                const links = navLinks.querySelectorAll('a');
+                links.forEach(link => {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('active');
+                        mobileMenuButton.classList.remove('is-active');
+                    });
+                });
+            } else {
+                console.error('Mobile menu button or nav links not found');
+            }
+
+            const element = document.querySelector('.element'); 
+            if (element) {
+                element.style.opacity = '1';
+                element.style.visibility = 'visible';
+            } else {
+                console.error('Element with class "element" not found');
+            }
+        });
+    </script>
+</body>
+</html>

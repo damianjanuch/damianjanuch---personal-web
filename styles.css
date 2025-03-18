@@ -1,0 +1,20 @@
+header {
+    position: relative; /* Ensure the header is positioned relative for absolute children */
+    height: 100vh; /* Set height to full viewport height */
+    background-size: cover; /* Ensure the background image covers the entire header */
+    background-position: center; /* Center the background image */
+    overflow: hidden; /* Prevent overflow */
+}
+
+header h1, header p {
+    position: relative; /* Ensure text is positioned correctly */
+    z-index: 1; /* Bring text above the background */
+}
+
+header img {
+    transition: transform 0.3s ease; /* Smooth scaling on hover */
+}
+
+header img:hover {
+    transform: scale(1.05); /* Scale up slightly on hover */
+} 
