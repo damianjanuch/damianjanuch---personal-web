@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>About Damián Januch | Slovak Student Developer</title>
+  <meta name="description" content="Learn more about Damián Januch, a Slovak student developer interested in web development, Python, AI, and practical digital projects." />
+  <link rel="canonical" href="https://damianjanuch.com/about.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Damián Januch" />
+  <meta property="og:site_name" content="Damián Januch" />
+  <meta property="og:image:alt" content="Portrait of Damián Januch" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image:alt" content="Portrait of Damián Januch" />
+  <meta property="og:title" content="About Damián Januch | Slovak Student Developer" />
+  <meta property="og:description" content="Learn more about Damián Januch, a Slovak student developer interested in web development, Python, AI, and practical digital projects." />
+  <meta property="og:url" content="https://damianjanuch.com/about.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Damián Januch | Slovak Student Developer" />
+  <meta name="twitter:description" content="Learn more about Damián Januch, a Slovak student developer interested in web development, Python, AI, and practical digital projects." />
+  <meta name="twitter:image" content="https://damianjanuch.com/Images/portrait_with_arms.jpg" />
+  <meta name="twitter:image:alt" content="Portrait of Damián Januch" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="Images/logo_bg.ico" type="image/x-icon" />
+  <link rel="icon" href="Images/logo_bg.ico" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+            "@type": "AboutPage",
+            "@id": "https://damianjanuch.com/about.html#about-page",
+            "url": "https://damianjanuch.com/about.html",
+            "name": "About Damián Januch",
+            "description": "Learn more about Damián Januch, a Slovak student developer interested in web development, Python, AI, and practical digital projects.",
+            "mainEntity": {
+                "@id": "https://damianjanuch.com/#person"
+            }
+            },
+            {
+            "@type": "Person",
+            "@id": "https://damianjanuch.com/#person",
+            "name": "Damián Januch",
+            "url": "https://damianjanuch.com/",
+            "image": "https://damianjanuch.com/Images/portrait_with_arms.jpg",
+            "description": "Slovak student developer building websites, Python tools, and AI projects.",
+            "jobTitle": "Student Developer",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Humenné",
+                "addressCountry": "SK"
+            },
+            "sameAs": [
+                "https://github.com/rpimaster",
+                "https://www.linkedin.com/in/damian-januch"
+            ],
+            "alumniOf": {
+                "@type": "EducationalOrganization",
+                "name": "Gymnázium arm. gen. L. Svobodu, Komenského 4, Humenné",
+                "url": "https://gaglshe.edupage.org/"
+            },
+            "knowsAbout": [
+                "Web Development",
+                "Python",
+                "Artificial Intelligence",
+                "Machine Learning",
+                "Natural Language Processing",
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Klokani Futsal",
+                "url": "https://klokanifutsal.com"
+            }
+            }
+        ]
+        }
+    </script>
+  <style>
+        :root {
+            --primary: #6EE7B7;  
+            --secondary: #9333EA; 
+            --background: #0F172A; 
+            --text-color: #F8FAFC; 
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 10%, var(--background) 0%, #020617 100%);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            margin-top: 80px; 
+        }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        .link {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .link:hover {
+            color: var(--secondary);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+            will-change: transform, box-shadow; /* Helps browser optimize performance */
+            padding: 1.5rem; 
+            margin-bottom: 2rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(46, 229, 157, 0.2);
+        }
+
+        .age-badge {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .perspective {
+            perspective: 1000px; /* Controls the depth of the 3D effect */
+        }
+        
+        .flip-card {
+            perspective: 1000px; /* Controls the depth of the 3D effect */
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth transition for both hover and click */
+        }
+
+        /* Desktop hover flip effect */
+        @media (min-width: 769px) {
+            .flip-card:hover .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        /* Mobile flip effect for click */
+        .flip-card .flip-card-inner {
+            transform: rotateY(0deg);
+        }
+
+        .flip-card .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; 
+        }
+
+        /* Mobile touch support */
+        @media (max-width: 768px) {
+            .flip-card.active .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+
+        .accordion {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            margin-bottom: 10px;
+        }
+
+        .accordion-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .group-hover\:opacity-100:hover .opacity-0 {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 10px; 
+                padding-right: 10px;
+            }
+            
+            h1 {
+                font-size: 2.25rem !important;
+            }
+
+            .project-card {
+                padding: 1rem;
+            }
+
+            .age-badge {
+                font-size: 0.8rem;
+            }
+
+            .text-lg {
+                font-size: 0.9rem; 
+            }
+
+            .text-xl {
+                font-size: 1.1rem; 
+            }
+
+            .flip-card {
+                height: auto;
+                margin-bottom: 40px; 
+            }
+
+            .flip-card-inner {
+                height: auto; 
+            }
+
+            .flip-card-front, .flip-card-back {
+                padding: 10px; 
+            }
+
+            h3 {
+                font-size: 1.1rem; 
+            }
+
+            .grid {
+                grid-template-columns: 1fr;  /* 1 column for smaller screens */
+            }
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding-top: 80px;
+                padding-bottom: 40px !important; 
+            }
+            
+            h1 {
+                font-size: 3rem !important;
+            }
+        }
+
+        .transition-element {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            will-change: transform; /* Optimizes for animations involving transforms */
+        }
+
+        .front {
+            z-index: 10; 
+        }
+
+        .back {
+            z-index: 5; 
+        }
+
+        /* Gradient rotation animation */
+        @keyframes gradient-rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .animate-gradient-rotate {
+            animation: gradient-rotate 8s linear infinite;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .age-badge {
+            background: linear-gradient(45deg, 
+                rgba(110, 231, 183, 0.1) 0%, 
+                rgba(147, 51, 234, 0.1) 100%);
+            backdrop-filter: blur(12px);
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+        }
+
+        @layer utilities {
+            .font-mono {
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            }
+            
+            .aspect-square {
+                aspect-ratio: 1/1;
+            }
+        }
+
+        @keyframes professional-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: professional-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        #introduction .relative.z-20 {
+            padding: 2px 4px; 
+        }
+
+        .grayscale {
+            filter: grayscale(100%);
+        }
+
+        .grayscale-0 {
+            filter: grayscale(0%);
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); opacity: 1 }
+            50% { transform: translateY(10px); opacity: 0.5 }
+            100% { transform: translateY(0); opacity: 1 }
+        }
+
+        .animate-scroll {
+            animation: scroll 2s infinite;
+        }
+
+        .cta-button-primary {
+            padding: 1rem 2rem; 
+            background-color: var(--primary);
+            color: black;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .cta-button-secondary {
+            padding: 1rem 2rem; 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .cta-arrow {
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding-top: 80px;
+                min-height: auto;
+            }
+            
+            .grid {
+                gap: 40px;
+            }
+        }
+
+        section {
+            margin-bottom: 4rem; 
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes scroll-pulse {
+            0% { transform: translateY(0); opacity: 1 }
+            50% { transform: translateY(8px); opacity: 0.4 }
+            100% { transform: translateY(0); opacity: 1 }
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        .animate-scroll {
+            animation: scroll-pulse 2s infinite;
+        }
+
+        @media (min-width: 769px) {
+            .flip-card {
+                width: 250px; 
+                height: 250px; 
+            }
+        }
+
+        .container.mx-auto {
+            padding-top: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            header {
+                padding-top: 8rem; /* 128px */
+                padding-bottom: 6rem; /* 96px */
+            }
+            
+            .content-column {
+                margin-top: 4rem; /* 64px */
+            }
+        }
+
+        header {
+            position: relative;
+            padding-top: 10rem; 
+            padding-bottom: 6rem; 
+            overflow: visible;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px); /* Ensure background is semi-transparent */
+            background: rgba(255, 255, 255, 0.1); /* Ensure background is semi-transparent */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+        }
+
+        nav a {
+            margin-right: 20px; 
+        }
+
+        nav:hover {
+            box-shadow: 0 8px 40px rgba(110, 231, 183, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mobile-menu-button {
+            display: none; 
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: flex-end;
+                width: 100%;
+            }
+
+            /* Show navigation links when mobile menu button is clicked */
+            .nav-links.active {
+                display: flex; 
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            color: #D1D5DB; 
+            padding: 0.5rem 1rem; 
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #6EE7B7; /* Equivalent to hover:text-[var(--primary)] */
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px; 
+            background-color: #6EE7B7; 
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-arrow {
+            transition: transform 0.3s;
+        }
+
+        .nav-link:hover .nav-arrow {
+            transform: translateX(3px);
+        }
+
+        nav {
+            box-shadow: 0 4px 30px rgba(110, 231, 183, 0.05);
+        }
+
+        nav:hover {
+            box-shadow: 0 8px 40px rgba(110, 231, 183, 0.1);
+        }
+
+        @media (min-width: 1024px) {
+            .content-column {
+                padding-right: 2rem; /* Prevent text from hugging the center */
+                max-width: 36rem; 
+            }
+            
+            header .grid {
+                justify-content: flex-start; 
+            }
+
+            .lg\:flex {
+                display: flex;
+                align-items: center;
+                gap: 2rem; 
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background: var(--background);
+                padding: 1rem;
+                width: 100%;
+                max-width: 300px;
+                display: none !important; 
+                flex-direction: column;
+                gap: 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-links.active {
+                display: flex !important; /* Force show menu */
+                animation: slideIn 0.3s ease-out;
+            }
+
+            @keyframes slideIn {
+                from { transform: translateX(100%); }
+                to { transform: translateX(0); }
+            }
+
+            .mobile-menu-button {
+                z-index: 100; 
+                background: rgba(255, 255, 255, 0.1);
+                padding: 8px;
+                border-radius: 8px;
+            }
+        }
+
+        .section-padding {
+            padding-top: 80px; 
+        }
+
+        #introduction .relative.z-20 > div {  /* Target the button container */
+            padding-right: 8px !important; 
+        }
+
+        #introduction a[onclick] {            /* Target the "Introducing" link */
+            padding: 0 4px;
+            margin-right: -4px;               /* Compensate for last-item spacing */
+        }
+    </style>
+</head>
+<body>
+  <header class="relative overflow-visible pt-20 pb-24 md:pt-32 md:pb-32">
+    <nav data-aos="fade-down">
+      <div class="container mx-auto px-2 sm:px-4 lg:px-6">
+        <div class="flex items-center justify-between h-16">
+          <a href="index.html" class="flex items-center space-x-2 group">
+            <span class="text-xl font-bold gradient-text">DJ</span>
+            <span class="hidden md:inline-block h-6 w-[2px] bg-[var(--primary)]"></span>
+            <span class="hidden md:inline-block text-gray-300 group-hover:text-[var(--primary)] transition-colors">
+              Portfolio
+            </span>
+          </a>
+
+          <button
+            class="mobile-menu-button lg:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            type="button"
+          >
+            <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+          </button>
+
+          <div id="primary-navigation" class="nav-links hidden lg:flex items-center space-x-4 ml-4">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active" aria-current="page">About</a>
+            <a href="index.html#projects" class="nav-link">Projects</a>
+            <a href="index.html#skills" class="nav-link">Skills</a>
+            <a href="index.html#contact" class="nav-link flex items-center gap-2">
+              Contact
+              <svg class="w-4 h-4 nav-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+      <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 md:gap-12 items-start justify-items-start">
+        <div class="order-2 lg:order-1 text-left mt-8 lg:mt-12" data-aos="fade-right">
+          <div class="mb-6 md:mb-8 lg:pl-8">
+            <span class="inline-block text-sm font-semibold text-[var(--primary)] bg-white/5 px-4 py-2 rounded-full mb-4">
+              About
+            </span>
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">
+              Damián Januch
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-2xl">
+              Slovak high school student with a long-term interest in technology, web development, Python, and experimenting with AI.
+            </p>
+
+            <p class="text-gray-400 leading-8 max-w-2xl mb-8">
+              Most of what I learn in tech happens outside the classroom through curiosity, self-study, and building projects that help me understand how things work in practice.
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+              <a href="index.html#projects" class="cta-button-primary">View Projects</a>
+              <a href="index.html#contact" class="cta-button-secondary">Get in Touch</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2 relative group mt-[-20px] lg:mt-[-30px]" data-aos="fade-left" data-aos-delay="200">
+          <div class="relative z-10 w-full max-w-[360px] mx-auto">
+            <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-3xl transform rotate-6 blur-[60px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[var(--background)] to-black/50">
+              <img
+                src="Images/portrait_with_arms.jpg"
+                alt="Portrait of Damián Januch"
+                class="profile-photo w-full h-auto object-cover grayscale hover:grayscale-0 duration-500"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-16">
+    <section class="project-card p-8 mb-8" data-aos="fade-up" data-aos-duration="800">
+      <h2 class="text-2xl font-bold gradient-text mb-4">My Story</h2>
+      <p class="text-gray-300 leading-8 mb-4">
+        I study at Gymnázium arm. gen. L. Svobodu, Humenné where the education is broad and general rather than focused on software or computer science.
+        Because of that, most of my technical growth comes from my own time outside school.
+      </p>
+      <p class="text-gray-400 leading-8 mb-4">
+        My interest in technology started early. I was always curious about how computers, phones, and digital tools actually worked.
+        I enjoyed exploring settings, testing things, and trying to understand systems rather than only using them.
+      </p>
+      <p class="text-gray-400 leading-8">
+        At first, that meant following simple tutorials and experimenting without fully understanding everything.
+        Later, it gradually turned into a deeper interest in building my own things and learning how technology works beneath the surface.
+      </p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="project-card p-6" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="text-xl font-bold text-white mb-3">What I Build</h3>
+        <p class="text-gray-400 leading-7">
+          I work on websites, Python projects, and experiments with AI, mainly as personal learning projects outside school.
+        </p>
+      </div>
+
+      <div class="project-card p-6" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-xl font-bold text-white mb-3">Real Projects</h3>
+        <p class="text-gray-400 leading-7">
+          I also work on practical things, including a website for the futsal team Klokani and projects connected to my wider interest in useful digital tools.
+        </p>
+      </div>
+
+      <div class="project-card p-6" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="text-xl font-bold text-white mb-3">Where I’m Heading</h3>
+        <p class="text-gray-400 leading-7">
+          In the future, I’m considering studying informatics or bioinformatics and continuing to grow through both academic study and hands-on work.
+        </p>
+      </div>
+    </section>
+
+    <section class="project-card p-8 mb-8" data-aos="fade-up">
+      <h2 class="text-2xl font-bold gradient-text mb-4">Why Tech Matters to Me</h2>
+      <p class="text-gray-300 leading-8 mb-4">
+        Technology has always felt meaningful to me not only because it is interesting, but also because it has been part of my everyday life.
+        Living with type 1 diabetes gave me an early connection to devices, monitoring, and practical health technology.
+      </p>
+      <p class="text-gray-400 leading-8">
+        That is part of why I’m especially interested in building tools that are useful in real situations, not just visually nice or technically complex for their own sake.
+      </p>
+    </section>
+
+    <section class="project-card p-8 mb-8" data-aos="fade-up">
+      <h2 class="text-2xl font-bold gradient-text mb-4">Beyond the Screen</h2>
+      <p class="text-gray-300 leading-8 mb-4">
+        Outside technology, I try to stay active through sport, cycling, walks, and swimming during the summer.
+        I also enjoy  mathematics, physics and chemistry, travel, and learning new things beyond one narrow field.
+      </p>
+      <p class="text-gray-400 leading-8">
+        I do not present myself as a professional expert. I am still learning, still building, and still figuring out the direction I want to grow in — but I take that process seriously.
+      </p>
+    </section>
+
+    <section class="project-card p-8" data-aos="fade-up">
+      <h2 class="text-2xl font-bold gradient-text mb-4">Profiles</h2>
+      <div class="space-y-3 text-gray-300">
+        <p>Email: <a href="mailto:damian@damianjanuch.com" class="text-[var(--primary)] hover:underline">damian@damianjanuch.com</a></p>
+        <p>GitHub: <a href="https://github.com/rpimaster" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline">github.com/rpimaster</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/damian-januch" target="_blank" rel="noopener noreferrer" class="text-[var(--primary)] hover:underline">linkedin.com/in/damian-januch</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      offset: 50,
+      duration: 800
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const mobileMenuButton = document.querySelector(".mobile-menu-button");
+      const navLinks = document.querySelector(".nav-links");
+      const body = document.body;
+
+      if (mobileMenuButton && navLinks) {
+        mobileMenuButton.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isActive = navLinks.classList.toggle("active");
+          mobileMenuButton.setAttribute("aria-expanded", isActive ? "true" : "false");
+        });
+
+        body.addEventListener("click", function (e) {
+          if (!navLinks.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+            navLinks.classList.remove("active");
+            mobileMenuButton.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        const links = navLinks.querySelectorAll("a");
+        links.forEach(link => {
+          link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            mobileMenuButton.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
